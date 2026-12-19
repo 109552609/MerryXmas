@@ -2,7 +2,7 @@
 #carDialog[data-paired] .v14-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .album-item{position:relative;min-width:0}
 .album-item button.remove-mark{position:absolute;right:0;top:0;display:grid;place-items:center;width:34px;height:34px;min-height:0;padding:0;margin:0;background:transparent;border:0}
-.remove-mark::after{content:'×';display:grid;place-items:center;width:24px;height:24px;font:20px/1 system-ui;border:1px solid #fce5a666;background:#0c192fdb;border-radius:50%;color:#fff1d7}
+.remove-mark::after{content:'×';display:grid;place-items:center;width:24px;height:24px;font:20px/1 system-ui,"PingFang SC","Noto Sans CJK SC",sans-serif;border:1px solid #fce5a666;background:#0c192fdb;border-radius:50%;color:#fff1d7}
 #carPhotos .remove-mark{width:46px;height:46px}
 #carPhotos .remove-mark::after{width:32px;height:32px;font-size:24px}
 #photoDialog #photoLarge{max-height:42vh;margin:10px auto}
@@ -11,7 +11,7 @@
 .v14-phone .album-grid .album-item>.v14-tile{aspect-ratio:1;width:100%;height:100%}
 .v14-phone .album-grid .add-tile{display:grid;place-items:center}
 .v14-phone .album-grid .upload-preview{background:#101a2b;border-radius:9px;overflow:hidden}
-.upload-preview .upload-preview-body{position:absolute;inset:auto 0 0;display:grid;gap:4px;padding:6px;color:#fff1d7;background:#0c192fee;font:600 12px/1.3 system-ui;overflow-wrap:anywhere}
+.upload-preview .upload-preview-body{position:absolute;inset:auto 0 0;display:grid;gap:4px;padding:6px;color:#fff1d7;background:#0c192fee;font:600 12px/1.3 system-ui,"PingFang SC","Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere}
 .upload-preview .upload-preview-label{padding:0}
 .upload-preview progress{width:100%;height:5px;accent-color:#f4d39c}
 .v14-phone .upload-preview button.v14-quiet{font-size:11px;min-height:24px;margin:0;padding:3px}

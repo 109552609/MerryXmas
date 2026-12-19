@@ -13,7 +13,7 @@ body.archive-review{min-height:100vh;min-height:100dvh;line-height:1.5}
 .ar-dialog #shareConsent img{width:55px;aspect-ratio:1.5;object-fit:cover;border-radius:6px}
 .ar-dialog #photoLarge{width:100%;max-height:65vh;max-height:65dvh;object-fit:contain;border-radius:10px}
 .archive-review .car-archive{position:fixed;inset:auto 0 16px;display:flex;justify-content:center;pointer-events:none}
-.car-launch{pointer-events:auto;display:inline-flex;gap:8px;align-items:center;min-height:43px;padding:8px 15px;color:#f7d69e;background:#0b1627dc;border:1px solid #e6c58a80;border-radius:10px;font:600 15px system-ui}
+.car-launch{pointer-events:auto;display:inline-flex;gap:8px;align-items:center;min-height:43px;padding:8px 15px;color:#f7d69e;background:#0b1627dc;border:1px solid #e6c58a80;border-radius:10px;font:600 15px system-ui,"PingFang SC","Noto Sans CJK SC",sans-serif}
 #treeWorld{display:block;position:fixed;width:100vw;height:100vh;height:100dvh;inset:0;border:0;pointer-events:none;background:#121827}
 #carDialog{text-align:center}#carDialog .v14-row{text-align:left}
 #carQR{display:grid;place-items:center;width:fit-content;margin:14px auto 15px;padding:10px;border-radius:14px;background:#fcf5e8}
