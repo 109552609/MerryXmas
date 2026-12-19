@@ -539,6 +539,7 @@ function initCarPage() {
   const carPreviewActions = $('carPreviewActions');
   const carUpgrade = $('carUpgrade');
   const carStatus = $('carStatus');
+  const wpContactBtn = $('wpContactBtn');
 
   let carContinueUpload = $('carContinueUpload');
   if (carPreviewActions && !carContinueUpload) {
@@ -1103,7 +1104,7 @@ function initCarPage() {
   function openTrustDialog() {
     if (!trustDialog) return;
     setTemplateGuideVisible(false);
-    setTrustSupportExpanded(false);
+    setTrustSupportExpanded(true);
     if (!trustDialog.open) trustDialog.showModal();
     syncSceneBusyState();
   }
@@ -1690,128 +1691,16 @@ function initCarPage() {
   }
 
   async function openBuyQuoteDialog(entry) {
-    const myGen = ++quoteDialogGen;
-    if(entry && entry!=='decor_meteor_locked')meteorIntent.clear();
-    const scopedMeteor=entry==='decor_meteor_locked';
-    setTemplateGuideVisible(false);
-    const env = detectClientEnv();
-
-    if (state.permanent) {
-      if (quoteDialog.open) quoteDialog.close();
-      openAlbumDialog();
-      return;
-    }
-
-    if (env === 'wechat' || env === 'mobile_browser') {
-      let targetUrl = state.uploadUrl || state.pairUrl || '';
-      if (!targetUrl) {
-        await refreshCarStatus();
-        if (myGen !== quoteDialogGen) return;
-        if (state.permanent) {
-          openAlbumDialog();
-          return;
-        }
-        targetUrl = state.uploadUrl || state.pairUrl || '';
-      }
-      const dualPayUrl = buildCarDualPayUrl(targetUrl);
-      if (dualPayUrl) {
-        window.location.href = dualPayUrl;
-        return;
-      }
-      if (env === 'wechat') {
-        await openWechatPayGuide();
-        return;
-      }
-    }
-
-    lastIntent = 'buy';
-    initialPhotoIds = new Set(state.photos.map((p) => getPhotoId(p)));
-    if (quoteEveCountdown) quoteEveCountdown.hidden = false;
-    if (quoteTrustFooter) quoteTrustFooter.hidden = false;
-    if (quoteJoinedPill) quoteJoinedPill.hidden = !(state.joinedCount > 0);
-    quoteTitle.textContent = '平安夜点亮计划';
-    quoteDesc.hidden = Boolean(wpCarPayBenefits);
-    if (wpCarPayBenefits) wpCarPayBenefits.hidden = false;
-    quoteDesc.textContent = '永久留住树上全部照片并扩容至 35 张，平安夜打开自动亮起。';
-    spendBtn.textContent = '重新生成二维码';
-    spendBtn.hidden = true;
-    ticket.replaceChildren();
-
-    let targetUrl = state.uploadUrl || state.pairUrl || '';
-    if (!targetUrl) {
-      quoteStatus.textContent = '正在准备付款码…';
-      if (!quoteDialog.open) {
-        quoteDialog.showModal();
-        markDialogOpen(quoteDialog, entry || activeEntry || 'bottom_left_plan');
-      }
-      syncSceneBusyState();
-      syncEveCountdownTimer();
-      await refreshCarStatus();
-      if (myGen !== quoteDialogGen || !quoteDialog.open) return;
-      if(scopedMeteor&&!meteorIntent.active)return;
-      if (state.permanent) {
-        if (quoteDialog.open) quoteDialog.close();
-        openAlbumDialog();
-        return;
-      }
-      targetUrl = state.uploadUrl || state.pairUrl || '';
-    }
-
-    const dualPayUrl = buildCarDualPayUrl(targetUrl);
-    ticket.replaceChildren();
-    if (dualPayUrl) {
-      renderLocalQr(ticket, dualPayUrl);
-      renderBuyQuoteStatus();
-      spendBtn.hidden = true;
-    } else {
-      quoteStatus.textContent = '二维码暂不可用，请重试。';
-      spendBtn.hidden = false;
-    }
-
-    if (!quoteDialog.open) {
-      quoteDialog.showModal();
-      markDialogOpen(quoteDialog, entry || activeEntry || 'bottom_left_plan');
-    }
-    syncSceneBusyState();
-    syncEveCountdownTimer();
+    openTrustDialog();
   }
 
+
   function handlePlanDirectClick(opts = {}) {
-    setTemplateGuideVisible(false);
-    const fromSettings = Boolean(revealFromSettings || (opts && opts.fromSettings === true));
-    activeEntry = fromSettings ? 'decor_star_locked' : 'bottom_left_plan';
-    const count = Array.isArray(state.photos) ? state.photos.length : state.count;
-    const action = decidePlanDirectAction({
-      count,
-      permanent: Boolean(state.permanent),
-      fromSettings,
-      hasPlanIntro: Boolean(planIntroDialog),
-    });
-    if (action === 'album') {
-      openAlbumDialog(activeEntry);
-      return;
-    }
-    if (action === 'plan_intro' && planIntroDialog) {
-      if (!planIntroDialog.open) {
-        planIntroDialog.showModal();
-        markDialogOpen(planIntroDialog, activeEntry);
-        if (inlineActive && detectClientEnv() === 'car_desktop') void inlineQr.show();
-      }
-      syncSceneBusyState();
-      syncEveCountdownTimer();
-      return;
-    }
-    revealFromSettings = false;
-    void openBuyQuoteDialog(activeEntry);
+    openTrustDialog();
   }
 
   function openRecoverDialog() {
-    setTemplateGuideVisible(false);
-    recoverStatus.textContent = '';
-    carRecoverInput.value = '';
-    if (!recoverDialog.open) recoverDialog.showModal();
-    syncSceneBusyState();
-    setTimeout(() => carRecoverInput.focus(), 50);
+    openTrustDialog();
   }
 
   async function submitRecover() {
@@ -1926,6 +1815,7 @@ function initCarPage() {
 
   // Event listeners
   if (carOpen) carOpen.addEventListener('click', () => openAlbumDialog('album_btn'));
+  if (wpContactBtn) wpContactBtn.addEventListener('click', () => openTrustDialog());
   if (templateUploadGuide) {
     templateUploadGuide.addEventListener('click', () => {
       clearSceneFocusAndHideGuide();
@@ -1983,7 +1873,7 @@ function initCarPage() {
     const limit = state.photoLimit || (state.permanent ? 35 : FREE_PHOTO_LIMIT);
     const count = Array.isArray(state.photos) ? state.photos.length : state.count;
     if (!state.permanent && count >= limit) {
-      void openBuyQuoteDialog();
+      showCarToast('本机试看最多 5 张照片');
     } else {
       openLocalPicker();
     }
@@ -2165,6 +2055,7 @@ function initCarPage() {
     recoverBtn.textContent = '没有显示照片？一步找回';
     recoverBtn.style.cssText =
       'display:flex;align-items:center;justify-content:center;min-height:36px;margin:0;width:fit-content;padding:0 14px;background:transparent;border:0;cursor:pointer;font:inherit;font-size:12px;font-weight:400;color:rgb(161,173,179);line-height:18px;text-decoration:underline rgba(135,153,164,0.467);text-underline-offset:3px;';
+    recoverBtn.style.display = 'none';
     recoverBtn.addEventListener('click', () => {
       closeTreeDrawer(doc);
       clearSceneFocusAndHideGuide();
@@ -2179,7 +2070,7 @@ function initCarPage() {
       '<circle cx="8" cy="8" r="6.75" stroke="currentColor" stroke-width="1.2"/>' +
       '<path d="M6.25 6.15C6.25 5.18 7.03 4.45 8 4.45C8.97 4.45 9.75 5.18 9.75 6.15C9.75 6.95 9.2 7.42 8.58 7.82C8.16 8.1 8 8.38 8 8.85V9.2" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>' +
       '<circle cx="8" cy="11.45" r="0.75" fill="currentColor"/>' +
-      '</svg><span>我们如何保障？</span>';
+      '</svg><span>联系客服</span>';
     trustBtn.style.cssText =
       'display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;margin:0;width:fit-content;padding:0 14px;background:transparent;border:0;cursor:pointer;font:inherit;font-size:12px;font-weight:400;color:rgb(161,173,179);line-height:18px;text-decoration:underline rgba(135,153,164,0.467);text-underline-offset:3px;';
     trustBtn.addEventListener('click', () => {
