@@ -1,4 +1,4 @@
-#wp-fs-hint{position:fixed;z-index:2147483644;right:max(18px,env(safe-area-inset-right));bottom:max(17px,env(safe-area-inset-bottom));padding:7px 10px;color:#f5e8d0;background:#111a27bc;border:1px solid #b9a78a54;border-radius:10px;font:12px/1.35 system-ui,sans-serif;pointer-events:none}
+#wp-fs-hint{position:fixed;z-index:2147483644;right:max(18px,env(safe-area-inset-right));bottom:max(17px,env(safe-area-inset-bottom));padding:7px 10px;color:#f5e8d0;background:#111a27bc;border:1px solid #b9a78a54;border-radius:10px;font:12px/1.35 system-ui,"PingFang SC","Noto Sans CJK SC",sans-serif;pointer-events:none}
 #wp-fs-hint[hidden]{display:none}
 #wp-fs-return{display:none;position:fixed;z-index:2147483645;right:max(7px,env(safe-area-inset-right));bottom:max(7px,env(safe-area-inset-bottom));min-width:40px;min-height:39px;border:1px solid #d2bb8966;border-radius:50%;padding:7px;color:#f1dfbc;background:#111b28da;opacity:0;pointer-events:none}
 html[data-wp-immersive] #wp-fs-return{display:grid;place-items:center}

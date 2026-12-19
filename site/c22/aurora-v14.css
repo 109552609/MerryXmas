@@ -1,6 +1,6 @@
 
 :root{color-scheme:dark}
-.v14-mobile{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 25% -14%,#31405b,#111d30 53%,#081220 91%);color:#fff0d6;font:500 15px/1.46 system-ui,sans-serif}
+.v14-mobile{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 25% -14%,#31405b,#111d30 53%,#081220 91%);color:#fff0d6;font:500 15px/1.46 system-ui,"PingFang SC","Noto Sans CJK SC",sans-serif}
 .v14-mobile[data-tree-hue=blue]{background:radial-gradient(ellipse at 30% -14%,#293d68,#101d32 60%,#080f20)}
 .v14-phone{width:min(560px,100%);margin:auto;box-sizing:border-box;padding:max(12px,env(safe-area-inset-top)) 17px max(18px,env(safe-area-inset-bottom))}
 .v14-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #f9df9d29;padding:4px 0 10px}
