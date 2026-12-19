@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WrapPlay · 模板库（本地复刻）</title>
+<style>
+  :root { color-scheme: dark; --gold:#f3d19e; --ink:#08131f; --line:rgba(243,209,158,.24); }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: #eef3f7;
+    font-family: "Cormorant", "Noto Serif SC", Georgia, serif;
+    background: #08131f url("/c22/purple/sky-wide.webp") center/cover no-repeat fixed;
+  }
+  body::before { content:""; position:fixed; inset:0; background:radial-gradient(circle at 50% 35%, rgba(10,30,45,.15), rgba(4,10,18,.82) 70%); pointer-events:none; }
+  main { position: relative; width: min(1080px, 92vw); margin: 0 auto; padding: 8vh 0 10vh; }
+  .brand { display:flex; align-items:center; gap:.6rem; letter-spacing:.32em; font-size:12px; color:var(--gold); text-transform:uppercase; }
+  .brand svg { width: 18px; height: 18px; }
+  h1 { font-size: clamp(34px, 6vw, 64px); font-weight: 500; margin: 26px 0 8px; letter-spacing:.02em; }
+  .sub { margin: 0 0 42px; color: rgba(238,243,247,.68); font-size: 15px; letter-spacing:.06em; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+  .card {
+    position: relative; display:block; overflow:hidden; text-decoration:none; color:inherit;
+    border:1px solid var(--line); border-radius: 18px; background: rgba(9,20,33,.62);
+    backdrop-filter: blur(10px); transition: transform .25s ease, border-color .25s ease;
+  }
+  .card:hover { transform: translateY(-4px); border-color: rgba(243,209,158,.55); }
+  .thumb { aspect-ratio: 16/9; background: #0b1a2a url("/c22/purple/fallback-poster.webp") center/cover no-repeat; position:relative; }
+  .thumb::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 45%, rgba(5,12,20,.9)); }
+  .badge { position:absolute; top:14px; left:14px; z-index:2; padding:5px 10px; border-radius:999px; border:1px solid var(--line); background:rgba(5,12,20,.55); color:var(--gold); font-size:11px; letter-spacing:.18em; }
+  .body { padding: 18px 20px 22px; }
+  .body h2 { margin:0 0 6px; font-size:26px; font-weight:500; }
+  .body p { margin:0; color:rgba(238,243,247,.62); font-size:14px; line-height:1.55; }
+  .cta { display:inline-flex; align-items:center; gap:.5rem; margin-top:16px; color:var(--gold); font-size:13px; letter-spacing:.12em; }
+  footer { margin-top: 56px; color: rgba(238,243,247,.4); font-size:12px; letter-spacing:.08em; }
+  footer a { color: rgba(243,209,158,.72); }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0L10.1 5.9L16 8L10.1 10.1L8 16L5.9 10.1L0 8L5.9 5.9Z"/></svg>
+    WrapPlay · 模板库
+  </div>
+  <h1>Aurora Noël</h1>
+  <p class="sub">本地复刻版 · 仅包含 C22 极光圣诞模板</p>
+  <div class="grid">
+    <a class="card" href="/c22/">
+      <div class="thumb"><span class="badge">C22</span></div>
+      <div class="body">
+        <h2>极光圣诞树</h2>
+        <p>挂上照片、写下祝福，让极光与圣诞树在屏幕上亮起。</p>
+        <span class="cta">进入模板 →</span>
+      </div>
+    </a>
+  </div>
+  <footer>复刻自 <a href="https://wrapplay.com/c22/" target="_blank" rel="noopener">wrapplay.com/c22</a> · 仅用于本地预览</footer>
+</main>
+</body>
+</html>

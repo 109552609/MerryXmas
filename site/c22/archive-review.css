@@ -1,0 +1,23 @@
+body.archive-review{min-height:100vh;min-height:100dvh;line-height:1.5}
+.archive-review .v14-phone{max-width:560px;padding-inline:17px}
+.archive-review .v14-phone h1{margin-top:23px}.archive-review .v14-bar .v14-brand{text-decoration:none;font-size:21px}
+.credit-chip{border:1px solid #f1ca8e55;border-radius:99px;padding:4px 11px;min-width:48px;text-align:center;font-weight:700;color:#f5d79e;background:#f5d79e0b;letter-spacing:.03em}
+.archive-review :is(#photos,#sharedPhotos){margin-block:11px 17px}.archive-review #count{font-size:13px;color:#b9c5d6}
+.archive-review .feature-card{margin:24px 0 12px;padding:14px;display:flex;align-items:start;gap:13px;border:1px solid #e7bd7a57;border-radius:14px;background:linear-gradient(125deg,#263246,#161f32);box-shadow:inset 0 0 30px #17203733}
+.feature-card h2{color:#ffe6b8}.feature-card p{color:#c9d5e5;margin:0;font-size:13px}
+.feature-star{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border:1px solid #ebc98b6e;border-radius:11px;background:#e7b7681a;color:#f5d695;font-size:21px}
+.archive-review .ar-dialog .v14-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ar-dialog #quoteStatus,.ar-dialog #shareStatus{color:#f5d391}
+.ar-dialog #shareConsent:not(:empty){padding:12px 0 15px;display:grid;gap:8px}
+.ar-dialog #shareConsent label{display:flex;gap:10px;align-items:center;background:#21314b;color:#fff0d6;padding:6px 9px;border:1px solid #fce5a633;border-radius:9px}
+.ar-dialog #shareConsent input{width:16px;margin:0;flex:none;accent-color:#f7d595}
+.ar-dialog #shareConsent img{width:55px;aspect-ratio:1.5;object-fit:cover;border-radius:6px}
+.ar-dialog #photoLarge{width:100%;max-height:65vh;max-height:65dvh;object-fit:contain;border-radius:10px}
+.archive-review .car-archive{position:fixed;inset:auto 0 16px;display:flex;justify-content:center;pointer-events:none}
+.car-launch{pointer-events:auto;display:inline-flex;gap:8px;align-items:center;min-height:43px;padding:8px 15px;color:#f7d69e;background:#0b1627dc;border:1px solid #e6c58a80;border-radius:10px;font:600 15px system-ui}
+#treeWorld{display:block;position:fixed;width:100vw;height:100vh;height:100dvh;inset:0;border:0;pointer-events:none;background:#121827}
+#carDialog{text-align:center}#carDialog .v14-row{text-align:left}
+#carQR{display:grid;place-items:center;width:fit-content;margin:14px auto 15px;padding:10px;border-radius:14px;background:#fcf5e8}
+#carQR svg{display:block;max-width:207px;height:auto;}
+#carDialog[data-done] #carQR{display:none}
+.archive-review #status{color:#f5d79e;font-size:14px}
+

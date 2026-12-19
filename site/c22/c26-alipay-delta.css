@@ -1,0 +1,1104 @@
+#carOpen {
+  display: none !important;
+}
+
+/* 全车机弹窗大标题 1:1 统一「圣诞布置」基准 */
+#carTitle,
+#quoteTitle,
+#planIntroTitle,
+#recoverTitle,
+#trustTitle,
+dialog.ar-dialog header h2 {
+  font-family: Cormorant, "Songti SC", "Noto Serif CJK SC", SimSun, Georgia, serif;
+  font-size: 27px;
+  font-weight: 600;
+  color: #ffe8bb;
+  letter-spacing: 1.2px;
+  line-height: 1.25;
+  margin: 0;
+}
+
+/* 标题 + 「已有 xxx 人加入」克制实时胶囊同行布局 */
+.c26-title-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  min-width: 0;
+}
+
+.c26-joined-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(242, 207, 152, 0.12);
+  border: 1px solid rgba(242, 207, 152, 0.34);
+  color: #f2cf98;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.c26-joined-pill[hidden] {
+  display: none !important;
+}
+
+.c26-joined-pill strong {
+  font-weight: 600;
+  color: #ffe8bb;
+}
+
+/* 回忆相册弹窗放大加高 + 呼吸间距 + 小巧升级按钮 */
+#carDialog[data-paired] {
+  width: min(720px, 92vw);
+  max-width: 720px;
+  padding: 28px 30px 22px !important;
+}
+
+#carPhotos {
+  min-height: 168px;
+}
+
+#carPlan {
+  margin-top: 24px !important;
+  padding: 18px 20px !important;
+  gap: 20px !important;
+  align-items: center;
+}
+
+#carPlan.is-permanent {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px !important;
+  padding: 20px 22px !important;
+  background: linear-gradient(135deg, rgba(64, 52, 34, 0.72) 0%, rgba(22, 36, 59, 0.92) 100%) !important;
+  border: 1px solid rgba(246, 214, 152, 0.56) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 206, 0.2),
+    0 12px 32px rgba(3, 9, 22, 0.42);
+}
+
+#carPlan.is-permanent #planCopy {
+  width: 100%;
+}
+
+#carPlan.is-permanent .c26-perm-title {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffe3a8;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+  text-shadow: 0 0 14px rgba(255, 216, 138, 0.25);
+}
+
+#carPlan.is-permanent .c26-perm-desc {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #d7e2f0;
+}
+
+#carPlan.is-permanent #carPreviewActions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+}
+
+#carPlan.is-permanent #carPreviewActions[hidden] {
+  display: none !important;
+}
+
+#carPlan.is-permanent #carContinueUpload {
+  flex: 1 1 100%;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px !important;
+  padding: 11px 18px !important;
+  margin: 0 !important;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 232, 182, 0.85) !important;
+  background: linear-gradient(135deg, #ffe7b8 0%, #e7be7b 100%) !important;
+  color: #24180c !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 22px rgba(231, 190, 123, 0.28);
+  transition: transform 150ms ease, box-shadow 180ms ease;
+}
+
+#carPlan.is-permanent #carContinueUpload:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(231, 190, 123, 0.38);
+}
+
+/* 九宫格「+」上传格内置清晰小标签 */
+.v14-phone .album-grid .add-tile {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 6px !important;
+  line-height: 1;
+}
+
+.v14-phone .album-grid .add-tile .c26-add-plus {
+  display: block;
+  padding: 0;
+  font-size: 34px;
+  font-weight: 300;
+  line-height: 1;
+  color: #f4d39c;
+}
+
+.v14-phone .album-grid .add-tile .c26-add-label {
+  display: block;
+  padding: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: rgba(248, 226, 184, 0.9);
+  letter-spacing: 0.03em;
+}
+
+/* 车机相册九宫格右上角删除按钮（42×42 触控热区 + 28×28 几何居中 SVG 叉号） */
+#carDialog #carPhotos .album-item button.remove-mark {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  z-index: 3;
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 5px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: flex-end !important;
+  line-height: 0 !important;
+  font-size: 0 !important;
+  cursor: pointer;
+}
+
+#carDialog #carPhotos .album-item button.remove-mark::after {
+  content: none !important;
+  display: none !important;
+}
+
+#carDialog #carPhotos .album-item button.remove-mark .c26-rm-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(8, 19, 32, 0.84);
+  border: 1px solid rgba(252, 229, 166, 0.46);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.36);
+  color: #fff3dc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 140ms ease, background 140ms ease, border-color 140ms ease;
+}
+
+#carDialog #carPhotos .album-item button.remove-mark:hover .c26-rm-badge {
+  background: rgba(18, 34, 58, 0.94);
+  border-color: rgba(255, 236, 192, 0.82);
+  transform: scale(1.05);
+}
+
+#carDialog #carPhotos .album-item button.remove-mark:active .c26-rm-badge {
+  transform: scale(0.94);
+}
+
+#carDialog #carPhotos .album-item button.remove-mark[disabled] {
+  opacity: 0.45 !important;
+  cursor: wait !important;
+}
+
+#carDialog #carPhotos .album-item button.remove-mark svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+#carUpgrade {
+  min-width: 96px !important;
+  min-height: 36px !important;
+  padding: 8px 18px !important;
+  font-size: 13.5px !important;
+  font-weight: 600;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.car-recover-footer {
+  margin-top: 14px;
+  text-align: center;
+}
+
+#carRecoverLink {
+  font-size: 12px;
+  color: rgba(201, 213, 229, 0.58);
+  background: none;
+  border: 0;
+  padding: 4px 8px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+#carRecoverLink:hover {
+  color: rgba(242, 207, 152, 0.9);
+}
+
+#ticket img,
+#ticket svg {
+  display: block;
+  width: 196px;
+  height: 196px;
+  margin: 10px auto;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 8px;
+  box-sizing: border-box;
+  object-fit: contain;
+}
+
+.recover-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+#carRecoverInput {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid #e7bd7a77;
+  background: #0b192d;
+  color: #ffe8c7;
+  font-size: 16px;
+  letter-spacing: 1px;
+  outline: none;
+}
+
+#carRecoverInput::placeholder {
+  color: #8c9db5;
+}
+
+#carRecoverSubmit {
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.code-guide-box {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #0b192dcc;
+  border: 1px solid #ebc98b44;
+  text-align: left;
+}
+
+.code-guide-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffe0a2;
+  margin-bottom: 6px;
+}
+
+.code-guide-box p {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #c9d5e5;
+}
+
+#templateUploadGuide {
+  position: fixed;
+  left: 50%;
+  top: 69%;
+  transform: translate(-50%, 6px);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(11, 22, 39, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(242, 207, 152, 0.48);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 198, 0.22),
+    0 10px 28px rgba(3, 9, 20, 0.46);
+  color: #fff3dc;
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 220ms ease,
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#templateUploadGuide.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+#templateUploadGuide .c26-guide-star {
+  color: #f2cf98;
+  font-size: 13px;
+}
+
+#templateUploadGuide .c26-guide-main {
+  font-weight: 500;
+  color: #fff4df;
+}
+
+#templateUploadGuide .c26-guide-sep {
+  color: rgba(242, 207, 152, 0.6);
+}
+
+#templateUploadGuide .c26-guide-sub {
+  color: rgba(242, 207, 152, 0.92);
+  font-size: 12.5px;
+}
+
+#carPreviewActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 12px;
+  flex-shrink: 0;
+}
+
+#carPreviewActions button {
+  white-space: nowrap;
+}
+
+.c26-quote-recover {
+  display: block;
+  margin: 10px auto 0;
+  font-size: 13px;
+  color: #f2cf98;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.c26-alipay-jump {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 16px auto 10px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f5d8a8 0%, #e7be7b 100%);
+  color: #2b1f14;
+  font-size: 15.5px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(231, 190, 123, 0.25);
+}
+
+.c26-plan-sub {
+  margin: 8px 0 14px;
+  line-height: 1.65;
+  color: #d6dfec;
+}
+
+.c26-plan-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: 13px;
+  background: rgba(11, 25, 45, 0.78);
+  border: 1px solid rgba(242, 207, 152, 0.3);
+}
+
+.c26-plan-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #f4efe6;
+}
+
+.c26-step-star {
+  color: #f2cf98;
+  font-size: 12.5px;
+  line-height: 1.7;
+  flex-shrink: 0;
+}
+
+.c26-plan-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.c26-plan-primary {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f5d8a8 0%, #e7be7b 100%);
+  color: #2b1f14;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}
+
+.c26-plan-secondary {
+  width: 100%;
+  min-height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(242, 207, 152, 0.38);
+  color: #f2cf98;
+  font-size: 14px;
+}
+
+/* 微信内打开浏览器支付引导浮层（与 /c22-pay/ 1:1 统一） */
+.c26-wx-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(8, 13, 24, 0.86);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 14px 19px 32px;
+  box-sizing: border-box;
+}
+
+.c26-wx-sheet[hidden] {
+  display: none !important;
+}
+
+.c26-wx-arrow-wrap {
+  width: 100%;
+  max-width: 392px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-right: 4px;
+  margin-bottom: 6px;
+}
+
+.c26-wx-arrow-svg {
+  width: 104px;
+  height: 72px;
+  display: block;
+}
+
+.c26-wx-arrow-label {
+  font-size: 12px;
+  color: #f2cf98;
+  letter-spacing: 0.5px;
+  margin-top: -6px;
+  margin-right: 12px;
+}
+
+.c26-wx-sheet-card {
+  width: 100%;
+  max-width: 392px;
+  padding: 18px 16px 16px;
+  border-radius: 15px;
+  background: linear-gradient(160deg, #1b273b 0%, #101828 100%);
+  border: 1px solid #f2cf9844;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
+  box-sizing: border-box;
+}
+
+.c26-wx-eyebrow {
+  font-size: 10.5px;
+  letter-spacing: 2px;
+  color: #f2cf98;
+}
+
+.c26-wx-sheet-title {
+  margin-top: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #f2cf98;
+}
+
+.c26-wx-sheet-steps {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.c26-wx-sheet-step {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #c9d1e0;
+}
+
+.c26-wx-sheet-divider {
+  height: 1px;
+  background: #ffffff19;
+  margin: 14px 0 11px;
+}
+
+.c26-wx-sheet-fallback {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #aab7cb;
+}
+
+.c26-wx-sheet-close {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 11px 7px;
+  border-radius: 10px;
+  border: 1px solid #ffffff35;
+  background: transparent;
+  color: #fff7ec;
+  font-size: 14.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* 平安夜实时倒计时条（克制暗金玻璃） */
+.c26-eve-countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 12px 0 4px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(31, 25, 16, 0.72) 0%, rgba(14, 23, 39, 0.82) 100%);
+  border: 1px solid rgba(242, 207, 152, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 198, 0.14);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.c26-eve-countdown[hidden] {
+  display: none !important;
+}
+
+.c26-eve-label {
+  color: rgba(235, 217, 185, 0.86);
+  letter-spacing: 0.04em;
+}
+
+.c26-eve-timer {
+  color: #ffe3a8;
+  font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 10px rgba(255, 216, 138, 0.32);
+}
+
+.c26-eve-timer:empty {
+  display: none;
+}
+
+/* 「我们如何保障？」克制小字触发入口 */
+.c26-trust-footer {
+  margin-top: 12px;
+  text-align: center;
+}
+
+dialog.v14-phone button.c26-trust-trigger {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: auto !important;
+  min-height: 28px !important;
+  padding: 4px 10px !important;
+  margin: 0 auto !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: rgba(206, 218, 234, 0.72) !important;
+  font: inherit;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1.4;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: rgba(206, 218, 234, 0.34);
+  text-underline-offset: 3px;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+
+dialog.v14-phone button.c26-trust-trigger:hover {
+  color: #f4d6a0 !important;
+  text-decoration-color: rgba(244, 214, 160, 0.65);
+}
+
+.c26-trust-qicon {
+  flex-shrink: 0;
+  opacity: 0.88;
+}
+
+/* 永久相册 · 技术与隐私保障 弹窗 */
+#trustDialog {
+  width: min(540px, 92vw);
+  max-width: 540px;
+}
+
+#trustTitle {
+  font-size: 22px;
+  letter-spacing: 0.6px;
+}
+
+#trustDialog > header.v14-row {
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+#trustDialog #trustTitle {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: clamp(18px, 2.2vw, 22px) !important;
+  line-height: 1.35 !important;
+}
+
+#trustDialog > header.v14-row .x {
+  flex-shrink: 0 !important;
+}
+
+.c26-trust-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.c26-trust-item {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(11, 25, 45, 0.78);
+  border: 1px solid rgba(242, 207, 152, 0.24);
+  text-align: left;
+}
+
+.c26-trust-item-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffe3ae;
+  line-height: 1.45;
+  margin-bottom: 5px;
+}
+
+.c26-trust-item-body {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #cfd9e7;
+}
+
+.c26-trust-support-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  white-space: nowrap;
+}
+
+.c26-trust-support-hint {
+  font-size: 12.5px;
+  color: rgba(196, 208, 224, 0.74);
+}
+
+dialog.v14-phone button.c26-trust-support-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: auto !important;
+  min-height: 28px !important;
+  padding: 3px 6px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #f2cf98 !important;
+  font: inherit;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.4;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+dialog.v14-phone button.c26-trust-support-btn:hover {
+  color: #ffe8bb !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.c26-support-qr-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: 0;
+  transition:
+    grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease,
+    margin-top 240ms ease;
+}
+
+.c26-support-qr-wrap.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 12px;
+}
+
+.c26-support-qr-inner {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.c26-support-qr-box {
+  width: 184px;
+  height: 184px;
+  padding: 8px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.c26-support-qr-box img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.c26-support-qr-caption {
+  margin: 10px 0 2px;
+  font-size: 12.5px;
+  color: #e9d2a6;
+  letter-spacing: 0.03em;
+}
+
+/* 左下角「平安夜点亮计划」按钮：传了 >=1 张照片后被炙热的光照射、被点亮 */
+.car-archive #carSaveDirect {
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    background 420ms ease,
+    border-color 420ms ease,
+    color 360ms ease,
+    box-shadow 420ms ease,
+    transform 240ms ease;
+}
+
+.car-archive #carSaveDirect.is-lit {
+  background:
+    radial-gradient(115% 175% at 14% -22%, rgba(255, 251, 226, 0.94) 0%, rgba(255, 214, 126, 0.68) 30%, rgba(214, 146, 52, 0.36) 62%, rgba(30, 24, 18, 0.94) 100%),
+    linear-gradient(135deg, rgba(255, 220, 140, 0.32) 0%, rgba(22, 18, 16, 0.92) 100%) !important;
+  border: 1px solid rgba(255, 238, 188, 0.96) !important;
+  color: #fffcf4 !important;
+  font-weight: 600 !important;
+  text-shadow:
+    0 0 14px rgba(255, 222, 148, 0.78),
+    0 1px 2px rgba(28, 16, 4, 0.65) !important;
+  animation: c26-radiant-pulse 3.4s ease-in-out infinite;
+}
+
+.car-archive #carSaveDirect.is-lit::after {
+  content: "";
+  position: absolute;
+  inset: -40% -70%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    rgba(255, 240, 200, 0) 32%,
+    rgba(255, 236, 186, 0.14) 44%,
+    rgba(255, 248, 224, 0.44) 50%,
+    rgba(255, 236, 186, 0.12) 56%,
+    rgba(255, 240, 200, 0) 68%
+  );
+  transform: translateX(-65%) skewX(-18deg);
+  animation: c26-radiant-sweep 3.6s ease-in-out infinite;
+}
+
+.car-archive #carSaveDirect.is-lit.is-igniting {
+  animation:
+    c26-ignite-burst 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    c26-radiant-pulse 3.4s ease-in-out 1.5s infinite;
+}
+
+@keyframes c26-radiant-pulse {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 250, 226, 0.72),
+      inset 0 0 18px rgba(255, 210, 118, 0.34),
+      0 0 22px rgba(255, 204, 102, 0.62),
+      0 0 48px rgba(255, 164, 58, 0.34),
+      0 6px 24px rgba(7, 9, 19, 0.54);
+  }
+  50% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 252, 234, 0.88),
+      inset 0 0 24px rgba(255, 220, 136, 0.46),
+      0 0 30px rgba(255, 214, 122, 0.8),
+      0 0 62px rgba(255, 174, 68, 0.46),
+      0 8px 28px rgba(7, 9, 19, 0.5);
+  }
+}
+
+@keyframes c26-radiant-sweep {
+  0% {
+    transform: translateX(-72%) skewX(-18deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  55% {
+    transform: translateX(72%) skewX(-18deg);
+    opacity: 1;
+  }
+  65%,
+  100% {
+    transform: translateX(72%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes c26-ignite-burst {
+  0% {
+    transform: scale(1);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 248, 224, 0.5),
+      0 0 6px rgba(255, 216, 138, 0.3),
+      0 5px 24px rgba(7, 9, 19, 0.55);
+  }
+  28% {
+    transform: scale(1.045);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 252, 238, 0.95),
+      inset 0 0 28px rgba(255, 226, 156, 0.58),
+      0 0 28px rgba(255, 222, 146, 0.82),
+      0 0 58px rgba(248, 192, 98, 0.52),
+      0 10px 32px rgba(7, 9, 19, 0.45);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 246, 218, 0.58),
+      inset 0 0 16px rgba(255, 206, 120, 0.24),
+      0 0 14px rgba(255, 206, 118, 0.34),
+      0 0 30px rgba(242, 182, 86, 0.2),
+      0 6px 24px rgba(7, 9, 19, 0.56);
+  }
+}
+
+/* 缩放 / 软键盘 / 短横屏下保证 #treeWorld 贴合可视视口，避免右侧「定制祝福」抽屉被裁切 */
+body.archive-review #treeWorld {
+  display: block;
+  position: fixed;
+  left: var(--wp-c27-vx, 0px);
+  top: var(--wp-c27-vy, 0px);
+  right: auto;
+  bottom: auto;
+  width: var(--wp-c27-vw, 100vw);
+  height: var(--wp-c27-vh, 100vh);
+  height: var(--wp-c27-vh, 100dvh);
+}
+
+/* === v12: Lighting Plan (#planIntroDialog .wp-plan-a), Album Star Hint & Pay Benefits === */
+#planIntroDialog {
+  --gold: #ecd5a9;
+  position: fixed;
+  width: min(684px, calc(100vw - 32px));
+  min-width: 0;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  border: 1px solid #ad936252;
+  border-radius: 22px;
+  padding: 0;
+  background: #101c2b;
+  color: #f4e8d1;
+  box-shadow: 0 20px 72px #02071099;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#planIntroDialog.wp-plan-a:not([open]) { display: none; }
+#planIntroDialog.wp-plan-a[open] { display: block; }
+#planIntroDialog[data-lighting-inline="1"] {
+  inline-size: min(684px, calc(100vw - 24px));
+  max-inline-size: calc(100vw - 24px);
+}
+#planIntroTitle:focus { outline: none; }
+.wp-plan-a .wp-a-spread { display: grid; grid-template-columns: 42% minmax(0, 1fr); align-items: stretch; }
+.wp-a-photo { min-width: 0; position: relative; min-height: 286px; background: #09202e; }
+.wp-a-photo img { width: 100%; height: 100%; position: absolute; inset: 0; display: block; object-fit: cover; object-position: 50% 41%; }
+.wp-a-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 73%, #101c2b40); }
+.wp-a-story { font-family: system-ui, sans-serif; padding: 26px 25px 24px; align-self: center; }
+.wp-a-kicker { display: flex; align-items: center; gap: 9px; color: var(--gold); font-size: 12px; letter-spacing: .2em; }
+.wp-a-kicker i { display: block; width: 18px; height: 1px; background: currentColor; }
+#planIntroDialog .wp-a-story h2 { font: 600 clamp(26px, 3vw, 37px)/1.17 system-ui, sans-serif; letter-spacing: -.035em; margin: 12px 0 8px; color: #fff1d5; text-align: left; }
+.wp-a-deck, .wp-a-start p { color: #b8c0c8; font: 400 13px/1.55 system-ui, sans-serif; margin: 0; }
+.wp-a-pair { margin: 17px 0 11px; display: flex; gap: 15px; align-items: center; }
+.wp-a-code { box-sizing: border-box; background: #fff; border-radius: 10px; flex: 0 0 124px; width: 124px; height: 124px; padding: 8px; box-shadow: 0 5px 16px #03090f40; }
+.wp-a-code:empty { background: #253442; }
+.wp-a-code svg, .wp-a-code > div { display: block; width: 100%; height: 100%; }
+.wp-a-start strong { color: var(--gold); font-size: 16px; display: block; margin-bottom: 4px; }
+.wp-plan-a #planInlineRetry, .wp-plan-a .wp-a-upload {
+  background: transparent;
+  border: 0;
+  color: var(--gold);
+  font: 500 14px/1.4 system-ui, sans-serif;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 7px 0;
+}
+.wp-plan-a .wp-a-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 14px;
+  padding: 11px 0 0;
+  border-top: 1px solid rgba(236, 213, 169, 0.14);
+  background: transparent;
+}
+dialog.v14-phone.wp-plan-a button.wp-a-buy-link {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: auto !important;
+  min-height: 32px !important;
+  margin: 0 !important;
+  padding: 5px 18px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #f0d7a7 !important;
+  font: 500 14px/1.4 system-ui, sans-serif !important;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+dialog.v14-phone.wp-plan-a button.wp-a-buy-link:hover {
+  background: rgba(236, 213, 169, 0.10) !important;
+  color: #fff2d6 !important;
+}
+dialog.v14-phone.wp-plan-a button.wp-a-buy-link span {
+  font-size: 16px;
+  line-height: 1;
+  transform: translateY(-0.5px);
+}
+.wp-plan-a .wp-a-close {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  border: 0;
+  color: #eee3d1;
+  background: #102032af;
+  border-radius: 50%;
+  font-size: 23px;
+  min-width: 40px;
+  min-height: 40px;
+  cursor: pointer;
+}
+.wp-plan-a[hidden], .wp-plan-a [hidden], #wpCarPayBenefits[hidden] { display: none !important; }
+.wp-plan-a[data-mobile] .wp-a-code, .wp-plan-a[data-mobile] .wp-a-start strong { display: none; }
+.wp-plan-a[data-mobile] .wp-a-upload:not([hidden]) {
+  display: inline-flex;
+  padding: .65em 1em;
+  border: 1px solid #dcc59960;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.wp-light-hint { margin: .5em 0 .8em; color: #bca988; font: 500 13px/1.5 system-ui, sans-serif; }
+.wp-plan-benefits { padding: 0; margin: 10px 0 14px; list-style: none; display: grid; gap: 7px; color: inherit; font-size: 14px; line-height: 1.5; }
+.wp-plan-benefits li::before { content: ''; display: inline-block; width: .72em; height: .72em; margin-right: .7em; vertical-align: -.05em; background: center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ae9365' d='M8 0L10.1 5.9L16 8L10.1 10.1L8 16L5.9 10.1L0 8L5.9 5.9Z'/%3E%3C/svg%3E"); }
+@media (max-width: 560px) {
+  .wp-plan-a[open] .wp-a-spread { grid-template-columns: 1fr; }
+  .wp-a-photo { min-height: 130px; }
+  .wp-a-photo img { object-position: 50% 26%; }
+  .wp-a-story { padding: 17px 20px; }
+  .wp-a-pair { margin: 12px 0 5px; }
+  .wp-a-code { width: 116px; height: 116px; flex-basis: 116px; }
+}
+#carAlbum .wp-car-album-intro { margin-top: 8px; align-items: center; gap: 4px 12px; }
+#carAlbum .wp-car-album-copy { flex: 1 1 205px; min-width: 0; }
+#carAlbum .wp-car-album-copy h2 { margin: 0; text-align: left; }
+#carAlbum .wp-car-album-intro #carCount { flex: 0 0 auto; white-space: nowrap; }
+.wp-car-toast {
+  position: fixed;
+  top: max(22px, env(safe-area-inset-top, 0px) + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 95;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(11, 22, 39, 0.9);
+  border: 1px solid rgba(242, 207, 152, 0.52);
+  box-shadow: 0 10px 28px rgba(3, 9, 20, 0.52);
+  color: #fff2d6;
+  font: 500 13.5px/1.35 system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.wp-car-toast[hidden] { display: none !important; }
